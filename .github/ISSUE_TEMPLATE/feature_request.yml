@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement to the reporting or testing workflow.
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: Describe where you get stuck. Use fictional data.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How should it work?
+      description: Give a small example and explain how a tester could verify the change.
+    validations:
+      required: true

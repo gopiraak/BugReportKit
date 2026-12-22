@@ -1,34 +1,50 @@
 # BugReportKit
-Open-source QA toolkit for bug reporting, test case management and software testing automation.
 
-Turn a defect into a readable bug report and a repeatable regression test. The editor runs in one HTML file with no build step, external assets, account, or API key.
+[**Open the live editor**](https://gopiraak.github.io/BugReportKit/) · [Report a bug](https://github.com/gopiraak/BugReportKit/issues/new?template=bug_report.yml) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
 
-## Try it
+Write a bug report once, then reuse the same steps to check the fix. BugReportKit runs in your browser on desktop and mobile. No account, build step or API key is required.
 
-Open **index.html** in a recent browser. The included example shows an A–Z sorting error on a fictional store. Edit it directly or choose **New report**.
+[![The editor shows the steps for an A–Z sorting bug beside a live preview of the report.](docs/kit-editor.jpg)](https://gopiraak.github.io/BugReportKit/)
 
-1. Describe the problem in the title. Add the affected page URL if relevant.
-2. Enter one action per step. Put observations under **Actual result**.
-3. Describe the correct result and add device, OS, and browser or app version.
-4. Choose **Suggest severity & priority** to estimate urgency from impact and reach. You can override both fields. These are simple rules, not a platform's official rating.
-5. Check **Preview**. On a phone, tap the Preview button to jump down. The **Test case** tab reuses your steps and expected result, omits the observed failure and starts with “Not run”. It generates a manual checklist and does not execute tests.
-6. Save the draft, copy Markdown or export the selected view to Markdown or UTF-8 CSV.
+## Try the sorting example
 
-## Storage and sharing
+1. [Open BugReportKit](https://gopiraak.github.io/BugReportKit/). The example shows a fictional store where Coffee Scale appears after Espresso Maker even after sorting A–Z.
+2. Edit a step or change the expected order. Check the preview as you type. On a phone, tap **Preview** to jump to it.
+3. Switch to **Test case**. The reproduction steps and expected result stay in place. The previous failure disappears so another tester can check the fix.
+4. Choose **Copy Markdown** for an issue or **Export** for a Markdown or CSV file. The test case is a manual checklist. It starts at **Not run**.
 
-Save report stores the underlying report in browser local storage. Reopening and saving an existing report updates that entry. Use New report for a separate entry. Find saved drafts and the original example in **Saved reports**. Clearing site data, switching devices or using private browsing can lose drafts. Local file storage varies by browser. Export important work before leaving.
+<details>
+<summary>See the regression test generated from this report</summary>
 
-Do not enter secrets or confidential client data. Local storage is unencrypted. The GitHub button builds a draft using an owner/repository name. Opening the link sends the title and body to GitHub as URL parameters, which can appear in browser history. Check the destination and content before posting. For long links, restricted repositories or issue templates, copy Markdown into GitHub manually. No issue is submitted automatically.
+<img src="docs/kit-testcase.jpg" width="380" alt="Regression test with three sorting steps, the expected product order and Not run status">
 
-## Development
+</details>
 
-The inline core script contains the data model, triage rules, formatters and issue link builder. The next script controls the editor and storage. Edit index.html directly. Run the tests with Node.js 20 or newer from the project root.
+## Write a report
+
+Choose **New report**. Describe what went wrong and where. Add one action per step, then record the expected and actual results separately. Include a page URL and your device, OS and browser version when relevant.
+
+**Suggest severity & priority** uses the impact and number of affected users you select. Adjust the suggestion to match your team's rules. **Save report** keeps a draft in this browser. Open **Saved reports** to edit it or load the example again.
+
+## Run offline
+
+Download [index.html](https://raw.githubusercontent.com/gopiraak/BugReportKit/main/index.html) using **Save as** and open it in a browser. The editor, styles and icons are in that one file. Opening a GitHub issue requires internet access.
+
+## Privacy and sharing
+
+- Saved reports use unencrypted browser storage. Clearing site data, using a private window or switching devices can make drafts unavailable. Storage for local files varies by browser. Export important work.
+- Remove confidential information, tokens and customer details before sharing. The GitHub button prepares a draft for a repository you choose. Opening the link sends its title and body to GitHub in the URL, which can appear in browser history.
+- Review the draft before submitting. If a link is too long or a repository requires a template, paste the Markdown into GitHub manually.
+
+## Help improve BugReportKit
+
+Try the example on your phone, check that CSV preserves text in your language, or add a regression test. See the [contribution guide](CONTRIBUTING.md), [browser checklist](tests/manual.md) and [open issues](https://github.com/gopiraak/BugReportKit/issues).
+
+Run the automated checks with Node.js 20 or newer from the project root.
 
 ~~~sh
 node --test tests/core.test.cjs
 ~~~
-
-For browser checks see [tests/manual.md](tests/manual.md). Contributions are welcome. Include a reproducible example and tests for changed behavior. Use fictional data in screenshots and issues.
 
 ## License
 
