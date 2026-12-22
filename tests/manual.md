@@ -15,3 +15,15 @@ Use a fresh browser profile with fictional data. Repeat on desktop and phone.
 | Export both formats with commas, quotes, Tamil and line breaks | Text remains legible. CSV has one header row and one data row. |
 | Enter a repository in the GitHub dialog | Review link targets the correct issue page. Inspect without posting. |
 | Delete a saved test draft and reload | The deleted draft stays absent. |
+
+## Gemini assistant
+
+Use fictional data. A live API key is optional.
+
+1. Open the assistant with a blank report. Expect guidance to add text first.
+2. Load the example. Expand the prompt and check the separate URL and environment fields are absent. Change tasks and check the reply and preview clear.
+3. For a title, paste invalid text and check for an error. Then paste `{"title":"A–Z sort leaves Coffee Scale last"}`. Verify the report changes only after approval. Undo and check the old title returns.
+4. Try `{"severity":"High","reason":"Sorting fails."}`. Review and confirm that priority is unchanged.
+5. Save the original, generate a test with `{"title":"Verify sorting","steps":["Open products","Sort A–Z"],"expected":"Coffee Scale comes first."}`, save it, and confirm both drafts exist.
+6. Test Tamil and grammar corrections. Reject a changed number of steps. Check a long string at phone width.
+7. When available, run the direct modes with the fictional example, cancel mid-request and check that no stale reply appears on reopening.

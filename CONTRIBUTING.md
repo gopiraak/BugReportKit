@@ -29,7 +29,9 @@ Keep the editor usable offline as one HTML file. The core script holds the docum
 3. Open a pull request against main. Explain the problem, link any related issue and list the checks you actually ran. Include before and after screenshots for visible changes. Mention anything you could not verify.
 
 ~~~sh
-node --test tests/core.test.cjs
+node --test tests/core.test.cjs tests/assistant.test.mjs
 ~~~
 
 Contributions are distributed under the project's [MIT license](LICENSE).
+
+The assistant tests use simulated Gemini responses and a loopback server. Run them without credentials. Never include a real key or client data in a fixture.

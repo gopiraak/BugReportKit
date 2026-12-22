@@ -1,5 +1,14 @@
 # Release notes
 
+## v1.1.0
+
+[Open BugReportKit](https://gopiraak.github.io/BugReportKit/) · [Gemini setup and privacy](docs/gemini.md)
+
+- Draft a title, generate a manual regression test, estimate severity, correct grammar or translate Tamil to English.
+- Review each suggestion before applying it and undo the most recent change.
+- Copy a prompt to Gemini and paste its JSON answer back on mobile. Use direct generation with an available on-device model or the optional local Gemini API server.
+- Keep using the original editor and exports offline.
+
 ## v1.0.0
 
 [Open BugReportKit](https://gopiraak.github.io/BugReportKit/)
