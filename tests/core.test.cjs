@@ -36,6 +36,12 @@ test('Renumbers nonempty steps and omits empty URL',()=>{
   assert.match(md,/1\. Open\n2\. Tap/);
   assert.doesNotMatch(md,/Page URL/);
 });
+test('Markdown keeps continuation lines in their original numbered step',()=>{
+  const steps=['Open the editor\nPaste the sample','   ','Save the report'];
+  const md=markdown(documentData({...example,steps},false));
+  const section=md.split('\n\n').find(part=>part.startsWith('## Steps to reproduce\n'));
+  assert.equal(section,'## Steps to reproduce\n1. Open the editor\n   Paste the sample\n2. Save the report');
+});
 test('CSV retains Unicode and quotes multiline values',()=>{
   const result=csv(documentData({...example,actual:'தமிழ், "text"\nnext'},false));
   assert.ok(result.includes('"தமிழ், ""text""\nnext"'));
